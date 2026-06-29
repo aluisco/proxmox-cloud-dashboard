@@ -70,20 +70,20 @@ class ProxmoxConnector:
         api = await self._client()
         return await asyncio.to_thread(lambda: api.version.get())
 
-    # ---- Acceso genérico para construir features encima ----
+    # ---- Acceso genérico por ruta (forma proxmoxer: api(path).metodo) ----
 
     async def get(self, path: str, **params: Any) -> Any:
         api = await self._client()
-        return await asyncio.to_thread(lambda: api.get(path, **params))
+        return await asyncio.to_thread(lambda: api(path).get(**params))
 
     async def post(self, path: str, **data: Any) -> Any:
         api = await self._client()
-        return await asyncio.to_thread(lambda: api.post(path, **data))
+        return await asyncio.to_thread(lambda: api(path).post(**data))
 
     async def put(self, path: str, **data: Any) -> Any:
         api = await self._client()
-        return await asyncio.to_thread(lambda: api.put(path, **data))
+        return await asyncio.to_thread(lambda: api(path).put(**data))
 
     async def delete(self, path: str, **params: Any) -> Any:
         api = await self._client()
-        return await asyncio.to_thread(lambda: api.delete(path, **params))
+        return await asyncio.to_thread(lambda: api(path).delete(**params))

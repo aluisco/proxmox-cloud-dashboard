@@ -31,8 +31,11 @@ class Settings(BaseSettings):
     # Seguridad
     SECRET_KEY: str = "CHANGE_ME"
     FERNET_KEY: str = "CHANGE_ME"  # clave maestra para cifrar secretos en DB
+    # Sesión por inactividad: el frontend renueva mientras hay actividad y hace
+    # logout tras INACTIVITY. El refresh token dura un poco más que el ciclo de
+    # renovado para no morir en uso activo; si no se usa, caduca solo.
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
-    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    REFRESH_TOKEN_EXPIRE_MINUTES: int = 35
     JWT_ALGORITHM: str = "HS256"
 
     # Bootstrap del provider admin
@@ -50,6 +53,19 @@ class Settings(BaseSettings):
     PROXMOX_TOKEN_NAME: str = ""
     PROXMOX_TOKEN_VALUE: str = ""
     PROXMOX_VERIFY_SSL: bool = False
+
+    # SDN / EVPN (este-oeste; el borde Forti se trata aparte y más adelante)
+    SDN_EVPN_CONTROLLER: str = "evpn1"   # controller EVPN global reutilizable
+    SDN_EVPN_ASN: int = 65000
+    # Rangos de VNI disjuntos -> unicidad global y handles <=8 chars.
+    SDN_VRF_VNI_START: int = 10000       # zona/VRF: handle "z"+vni  (z10000..z99999)
+    SDN_VRF_VNI_END: int = 99999
+    SDN_L2_VNI_START: int = 100000       # vnet:     handle "v"+vni  (v100000..v9999999)
+    SDN_L2_VNI_END: int = 9999999
+
+    # VMs / cloud-init
+    VM_DEFAULT_CIUSER: str = "tenant"
+    VM_DEFAULT_CIPASSWORD: str = "ChangeMe123!"   # lab; en prod usar sshkeys
 
     # CORS
     CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]

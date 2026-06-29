@@ -6,7 +6,20 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routers import auth, health, me, providers
+from app.api.routers import (
+    auth,
+    console,
+    health,
+    me,
+    networks,
+    organizations,
+    projects,
+    providers,
+    roles,
+    sshkeys,
+    users,
+    vms,
+)
 from app.core.config import settings
 from app.initialization import init_db
 from app.services.inventory import poller_loop
@@ -53,6 +66,15 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
 app.include_router(me.router, prefix=settings.API_V1_PREFIX)
+app.include_router(organizations.router, prefix=settings.API_V1_PREFIX)
+app.include_router(projects.router, prefix=settings.API_V1_PREFIX)
+app.include_router(users.router, prefix=settings.API_V1_PREFIX)
+app.include_router(roles.roles_router, prefix=settings.API_V1_PREFIX)
+app.include_router(roles.assignments_router, prefix=settings.API_V1_PREFIX)
+app.include_router(networks.router, prefix=settings.API_V1_PREFIX)
+app.include_router(sshkeys.router, prefix=settings.API_V1_PREFIX)
+app.include_router(vms.router, prefix=settings.API_V1_PREFIX)
+app.include_router(console.router, prefix=settings.API_V1_PREFIX)
 app.include_router(providers.router, prefix=settings.API_V1_PREFIX)
 
 

@@ -95,6 +95,31 @@ async def require_permission(
         )
 
 
+async def accessible_org_ids(db: AsyncSession, user: User) -> set[uuid.UUID] | None:
+    """IDs de organizaciones que el usuario puede ver.
+
+    Devuelve None si puede verlas TODAS (superuser o asignación SYSTEM); en otro
+    caso, el conjunto de orgs donde tiene asignación o a la que pertenece.
+    """
+    if user.is_superuser:
+        return None
+
+    org_ids: set[uuid.UUID] = set()
+    if user.organization_id is not None:
+        org_ids.add(user.organization_id)
+
+    for a in await _load_assignments(db, user.id):
+        if a.scope == Scope.SYSTEM:
+            return None  # ve todo
+        if a.organization_id is not None:
+            org_ids.add(a.organization_id)
+        if a.project_id is not None:
+            project_org = await _project_org(db, a.project_id)
+            if project_org is not None:
+                org_ids.add(project_org)
+    return org_ids
+
+
 async def effective_permissions(
     db: AsyncSession,
     user: User,

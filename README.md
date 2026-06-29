@@ -24,6 +24,8 @@ ya gestiona (red/SDN, ejecución de VMs).
 - **Caché:** Redis
 - **Proxmox:** proxmoxer, con failover entre endpoints del clúster
 - **Auth:** JWT local (access + refresh). RBAC por scopes SYSTEM/ORG/PROJECT.
+- **Frontend:** SPA React + TypeScript + Vite + Mantine (contenedor aparte). En
+  dev, Vite proxysea `/api` al backend (sin CORS).
 
 ## Arrancar (laboratorio)
 
@@ -32,8 +34,10 @@ docker compose up --build -d
 docker compose logs -f backend
 ```
 
-- API: http://localhost:8000  ·  Docs: http://localhost:8000/docs
-- Healthcheck: http://localhost:8000/health
+- **Interfaz web: http://127.0.0.1:5173**  (en Windows usar `127.0.0.1`, no `localhost`)
+- API: http://127.0.0.1:8000  ·  Docs: http://127.0.0.1:8000/docs
+- Healthcheck: http://127.0.0.1:8000/health
+- Login inicial: `admin@pcd.local` / `admin1234`
 
 ### Login de bootstrap
 
@@ -44,7 +48,7 @@ clúster Proxmox como `Provider`.
 # Login
 curl -s http://localhost:8000/api/v1/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@local","password":"admin1234"}'
+  -d '{"email":"admin@pcd.local","password":"admin1234"}'
 
 # Usuario actual + permisos (usar el access_token)
 curl -s http://localhost:8000/api/v1/me -H "Authorization: Bearer <TOKEN>"

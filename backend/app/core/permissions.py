@@ -63,6 +63,10 @@ class Permission(StrEnum):
     TEMPLATE_READ = "template.read"
     TEMPLATE_MANAGE = "template.manage"
 
+    # --- Llaves SSH (por proyecto) ---
+    SSHKEY_READ = "sshkey.read"
+    SSHKEY_MANAGE = "sshkey.manage"
+
     # --- Auditoría ---
     AUDIT_READ = "audit.read"
 
@@ -90,6 +94,7 @@ SYSTEM_ROLE_DEFINITIONS: dict[str, dict] = {
             Permission.NETWORK_UPDATE, Permission.NETWORK_DELETE,
             Permission.DISK_MANAGE,
             Permission.TEMPLATE_READ,
+            Permission.SSHKEY_READ, Permission.SSHKEY_MANAGE,
             Permission.AUDIT_READ,
         ],
     },
@@ -104,6 +109,7 @@ SYSTEM_ROLE_DEFINITIONS: dict[str, dict] = {
             Permission.NETWORK_READ, Permission.NETWORK_CREATE,
             Permission.NETWORK_UPDATE, Permission.NETWORK_DELETE,
             Permission.DISK_MANAGE, Permission.TEMPLATE_READ,
+            Permission.SSHKEY_READ, Permission.SSHKEY_MANAGE,
         ],
     },
     "project_member": {
@@ -114,6 +120,7 @@ SYSTEM_ROLE_DEFINITIONS: dict[str, dict] = {
             Permission.VM_CREATE, Permission.VM_READ, Permission.VM_UPDATE,
             Permission.VM_POWER, Permission.VM_CONSOLE, Permission.VM_SNAPSHOT,
             Permission.NETWORK_READ, Permission.TEMPLATE_READ,
+            Permission.SSHKEY_READ, Permission.SSHKEY_MANAGE,
         ],
     },
     "project_viewer": {
@@ -122,6 +129,7 @@ SYSTEM_ROLE_DEFINITIONS: dict[str, dict] = {
         "permissions": [
             Permission.PROJECT_READ, Permission.VM_READ,
             Permission.NETWORK_READ, Permission.TEMPLATE_READ,
+            Permission.SSHKEY_READ,
         ],
     },
 }

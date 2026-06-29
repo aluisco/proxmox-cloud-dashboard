@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import get_db
+from app.core.permissions import Permission
 from app.core.security import decode_token
 from app.models.user import User
 
@@ -42,3 +43,25 @@ async def get_current_user(
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+async def ensure_permission(
+    db: AsyncSession,
+    user: User,
+    permission: Permission,
+    *,
+    organization_id: uuid.UUID | None = None,
+    project_id: uuid.UUID | None = None,
+) -> None:
+    """Lanza 403 si el usuario no tiene el permiso en el scope indicado."""
+    from app.services.authz import has_permission  # import diferido
+
+    allowed = await has_permission(
+        db, user, permission,
+        organization_id=organization_id, project_id=project_id,
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"Requiere permiso {permission.value}",
+        )

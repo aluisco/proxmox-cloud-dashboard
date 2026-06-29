@@ -11,7 +11,7 @@ from app.core.config import settings
 
 engine = create_async_engine(
     settings.async_database_url,
-    echo=settings.DEBUG,
+    echo=False,  # demasiado ruido; activar puntualmente para depurar SQL
     pool_pre_ping=True,
 )
 
